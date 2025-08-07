@@ -66,13 +66,13 @@ func webServer() {
 			return
 		}
 		// Process the uploaded file
-		billingItems, err = GetBillingItemsFromBillingFile("tmp/" + billingFile.Filename)
+		billingItems, err = GetBillingItemsFromFile("tmp/" + billingFile.Filename)
 		if err != nil {
 			CustomErrorHandler(ctx, "Failed to process billing file", err)
 			return
 		}
 		fmt.Printf("Processed %d billing items\n", len(*billingItems))
-		selloutItems, err = GetSelloutItemsFromSelloutFile("tmp/" + selloutFile.Filename)
+		selloutItems, err = GetSelloutItemsFromFile("tmp/" + selloutFile.Filename)
 		if err != nil {
 			CustomErrorHandler(ctx, "Failed to process sellout file", err)
 			return

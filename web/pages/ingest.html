@@ -59,7 +59,7 @@
                         </svg>
                         <h3 class="text-lg font-semibold text-samsung-navy mb-2">Billing File (XLSX)</h3>
                         <p class="text-samsung-gray mb-4">Monthly billing data with B2C and B2B information</p>
-                        <input type="file" id="billingFile" name="billingFile" accept=".xlsx,.xls" class="hidden" required>
+                        <input type="file" id="billingFile" name="billingFile" accept=".xlsx,.xls,.csv" class="hidden" required>
                         <label for="billingFile" class="cursor-pointer inline-flex items-center px-6 py-3 border border-samsung-blue text-samsung-blue rounded-md hover:bg-samsung-blue hover:text-white transition duration-300">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
@@ -78,7 +78,7 @@
                         </svg>
                         <h3 class="text-lg font-semibold text-samsung-navy mb-2">Sell-out File (XLSX)</h3>
                         <p class="text-samsung-gray mb-4">Sell-out quantity data for processing</p>
-                        <input type="file" id="selloutFile" name="selloutFile" accept=".xlsx,.xls" class="hidden" required>
+                        <input type="file" id="selloutFile" name="selloutFile" accept=".xlsx,.xls,.csv" class="hidden" required>
                         <label for="selloutFile" class="cursor-pointer inline-flex items-center px-6 py-3 border border-samsung-blue text-samsung-blue rounded-md hover:bg-samsung-blue hover:text-white transition duration-300">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
@@ -97,7 +97,7 @@
                             <svg class="w-5 h-5 text-samsung-blue mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>
-                            Files must be in Excel format (.xlsx or .xls)
+                            Files must be in Excel (.xlsx, .xls) or CSV (.csv) format
                         </li>
                         <li class="flex items-start">
                             <svg class="w-5 h-5 text-samsung-blue mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,6 +110,14 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>
                             Both files are required to proceed
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-orange-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.664-.833-2.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                            <div>
+                                <strong>Encrypted Excel files:</strong> If your Excel files are encrypted (NAZCA), please save them as CSV format first
+                            </div>
                         </li>
                     </ul>
                 </div>
