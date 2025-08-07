@@ -1,0 +1,144 @@
+{{ define "web/index.html" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Logistics Program - Overview</title>
+    {{ template "common/head.html" }}
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-samsung-blue text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold">Samsung Logistics Program</h1>
+                </div>
+                <div class="text-sm opacity-75">
+                    Supply Chain Management
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-samsung-navy mb-4">Workflow Overview</h2>
+            <p class="text-xl text-samsung-gray max-w-3xl mx-auto">
+                Streamline your billing and sell-out data processing with our automated logistics solution
+            </p>
+        </div>
+
+        <!-- Workflow Steps -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <!-- Step 1: Upload -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-samsung-blue">
+                <div class="flex items-center justify-center w-12 h-12 bg-samsung-light-blue rounded-lg mb-4 mx-auto">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-samsung-navy mb-2 text-center">1. Upload Files</h3>
+                <p class="text-samsung-gray text-sm text-center">Upload your billing and sell-out Excel files</p>
+            </div>
+
+            <!-- Step 2: Select -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-samsung-light-blue">
+                <div class="flex items-center justify-center w-12 h-12 bg-samsung-blue rounded-lg mb-4 mx-auto">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-samsung-navy mb-2 text-center">2. Select Customers</h3>
+                <p class="text-samsung-gray text-sm text-center">Choose which customers to process from parsed data</p>
+            </div>
+
+            <!-- Step 3: Process -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-samsung-light-blue">
+                <div class="flex items-center justify-center w-12 h-12 bg-samsung-blue rounded-lg mb-4 mx-auto">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-samsung-navy mb-2 text-center">3. Auto Process</h3>
+                <p class="text-samsung-gray text-sm text-center">System calculates optimal product combinations</p>
+            </div>
+
+            <!-- Step 4: Download -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-samsung-blue">
+                <div class="flex items-center justify-center w-12 h-12 bg-samsung-light-blue rounded-lg mb-4 mx-auto">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-samsung-navy mb-2 text-center">4. Download Results</h3>
+                <p class="text-samsung-gray text-sm text-center">Get your processed Excel output files</p>
+            </div>
+        </div>
+
+        <!-- Process Description -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+            <h3 class="text-2xl font-bold text-samsung-navy mb-6 text-center">How It Works</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold text-samsung-blue mb-3">Input Processing</h4>
+                    <ul class="space-y-2 text-samsung-gray">
+                        <li class="flex items-start">
+                            <span class="text-samsung-blue mr-2">•</span>
+                            Monthly billing data (B2C and B2B) from XLSX files
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-samsung-blue mr-2">•</span>
+                            Automatic date filtering and unused offerings from previous months
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-samsung-blue mr-2">•</span>
+                            Four output files generated per customer
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-samsung-blue mb-3">Smart Matching</h4>
+                    <ul class="space-y-2 text-samsung-gray">
+                        <li class="flex items-start">
+                            <span class="text-samsung-blue mr-2">•</span>
+                            Product combinations that don't exceed Billing Qty
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-samsung-blue mr-2">•</span>
+                            Color substitution allowed (e.g., SM-A156*BEUE)
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-samsung-blue mr-2">•</span>
+                            Size constraints maintained for accuracy
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Get Started Button -->
+        <div class="text-center">
+            <a href="/ingest" class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-samsung-blue hover:bg-samsung-navy transition duration-300 shadow-lg hover:shadow-xl">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+                Get Started
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-samsung-navy text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <p class="text-sm opacity-75">Samsung Logistics Program © 2025</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+{{ end }}

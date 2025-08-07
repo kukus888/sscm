@@ -1,0 +1,142 @@
+{{ define "web/error.html" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Logistics Program - Error</title>
+    {{ template "common/head.html" }}
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-samsung-blue text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <a href="index" class="text-2xl font-bold hover:text-blue-200 transition duration-300">Samsung Logistics Program</a>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="index" class="hover:text-blue-200 transition duration-300">Overview</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Error Icon and Title -->
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-6">
+                <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center">
+                    <svg class="w-12 h-12 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.664-.833-2.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                </div>
+            </div>
+            <h2 class="text-3xl font-bold text-samsung-navy mb-4">Oops! Something went wrong</h2>
+            <p class="text-lg text-samsung-gray">We encountered an error while processing your request</p>
+        </div>
+
+        <!-- Error Details Card -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+            <div class="border-l-4 border-red-500 pl-6">
+                <h3 class="text-xl font-semibold text-red-700 mb-2">Error Details</h3>
+                <div id="errorMessage" class="text-samsung-gray mb-4">
+                    {{ if .errorMessage }}{{ .errorMessage }}{{ else }}An unexpected error occurred.{{ end }}
+                </div>
+                <div class="text-sm text-samsung-gray">
+                    <strong>Error detail:</strong> <span id="errorDetail">{{ if .errorDetail }}{{ .errorDetail }}{{ end }}</span><br>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Issues -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+            <h3 class="text-xl font-semibold text-samsung-navy mb-6">Common Issues and Solutions</h3>
+            <div class="space-y-6">
+                <!-- File Format Issues -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-samsung-light-blue rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-samsung-navy mb-2">File Format Issues</h4>
+                        <p class="text-samsung-gray mb-2">Ensure your files are in the correct Excel format (.xlsx or .xls)</p>
+                        <ul class="text-sm text-samsung-gray space-y-1">
+                            <li>• Files must not be password protected</li>
+                            <li>• Avoid special characters in sheet names</li>
+                            <li>• Check that required columns are present</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- File Size Issues -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-samsung-light-blue rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-samsung-navy mb-2">File Size Limits</h4>
+                        <p class="text-samsung-gray mb-2">Files may be too large to process</p>
+                        <ul class="text-sm text-samsung-gray space-y-1">
+                            <li>• Maximum file size: 50MB per file</li>
+                            <li>• Consider splitting large datasets</li>
+                            <li>• Remove unnecessary columns or rows</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Data Structure Issues -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-samsung-light-blue rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002-2V7a2 2 0 00-2-2"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-samsung-navy mb-2">Data Structure Problems</h4>
+                        <p class="text-samsung-gray mb-2">The file structure doesn't match expected format</p>
+                        <ul class="text-sm text-samsung-gray space-y-1">
+                            <li>• Verify column headers match expected names</li>
+                            <li>• Check for missing or empty required fields</li>
+                            <li>• Ensure data types are correct (dates, numbers)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="text-center space-y-4">
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="ingest" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-samsung-blue hover:bg-samsung-navy transition duration-300 shadow-lg hover:shadow-xl">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Try Again
+                </a>
+                <a href="index" class="inline-flex items-center px-6 py-3 border border-samsung-blue text-samsung-blue rounded-md hover:bg-samsung-blue hover:text-white transition duration-300">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-samsung-navy text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <p class="text-sm opacity-75">Samsung Logistics Program © 2025</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+{{ end }}

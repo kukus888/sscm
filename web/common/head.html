@@ -1,0 +1,35 @@
+{{ define "common/head.html" }}
+<script src="/static/tailwindcss.js"></script>
+<style type="text/tailwindcss">
+    @layer utilities {
+        .text-samsung-blue { color: #1428A0; }
+        .text-samsung-light-blue { color: #0072CE; }
+        .text-samsung-navy { color: #0F1C3F; }
+        .text-samsung-gray { color: #6B7280; }
+        .text-samsung-light-gray { color: #F3F4F6; }
+        
+        .bg-samsung-blue { background-color: #1428A0; }
+        .bg-samsung-light-blue { background-color: #0072CE; }
+        .bg-samsung-navy { background-color: #0F1C3F; }
+        .bg-samsung-gray { background-color: #6B7280; }
+        .bg-samsung-light-gray { background-color: #F3F4F6; }
+        
+        .border-samsung-blue { border-color: #1428A0; }
+        .border-samsung-light-blue { border-color: #0072CE; }
+        .border-samsung-navy { border-color: #0F1C3F; }
+        .border-samsung-gray { border-color: #6B7280; }
+        .border-samsung-light-gray { border-color: #F3F4F6; }
+        
+        .hover\:bg-samsung-blue:hover { background-color: #1428A0; }
+        .hover\:bg-samsung-navy:hover { background-color: #0F1C3F; }
+        .hover\:text-samsung-blue:hover { color: #1428A0; }
+        .hover\:text-samsung-navy:hover { color: #0F1C3F; }
+        .hover\:border-samsung-blue:hover { border-color: #1428A0; }
+        .hover\:border-samsung-light-blue:hover { border-color: #0072CE; }
+        
+        .border-t-samsung-blue { border-top-color: #1428A0; }
+        .border-t-samsung-light-blue { border-top-color: #0072CE; }
+    }
+</style>
+<script src="/static/htmx.js"></script>
+{{ end }}

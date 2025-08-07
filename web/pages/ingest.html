@@ -1,0 +1,183 @@
+{{ define "web/ingest.html" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Logistics Program - Upload Files</title>
+    {{ template "common/head.html" }}
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-samsung-blue text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <a href="index" class="text-2xl font-bold hover:text-blue-200 transition duration-300">Samsung Logistics Program</a>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="index" class="hover:text-blue-200 transition duration-300">Overview</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center">
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-blue text-white rounded-full text-sm font-medium">1</div>
+                    <div class="w-16 h-1 bg-samsung-light-gray mx-2"></div>
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-light-gray text-samsung-gray rounded-full text-sm font-medium">2</div>
+                    <div class="w-16 h-1 bg-samsung-light-gray mx-2"></div>
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-light-gray text-samsung-gray rounded-full text-sm font-medium">3</div>
+                    <div class="w-16 h-1 bg-samsung-light-gray mx-2"></div>
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-light-gray text-samsung-gray rounded-full text-sm font-medium">4</div>
+                </div>
+            </div>
+            <div class="flex justify-center mt-2">
+                <span class="text-sm text-samsung-gray">Upload Files</span>
+            </div>
+        </div>
+
+        <!-- Page Title -->
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-samsung-navy mb-4">Upload Your Files</h2>
+            <p class="text-lg text-samsung-gray">Please upload both billing and sell-out Excel files to begin processing</p>
+        </div>
+
+        <!-- Upload Form -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <form id="uploadForm" class="space-y-8" hx-encoding='multipart/form-data' hx-post='/upload'>
+                <!-- Billing File Upload -->
+                <div class="border-2 border-dashed border-samsung-light-gray rounded-lg p-8 text-center hover:border-samsung-light-blue transition duration-300">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-12 h-12 text-samsung-light-blue mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <h3 class="text-lg font-semibold text-samsung-navy mb-2">Billing File (XLSX)</h3>
+                        <p class="text-samsung-gray mb-4">Monthly billing data with B2C and B2B information</p>
+                        <input type="file" id="billingFile" name="billingFile" accept=".xlsx,.xls" class="hidden" required>
+                        <label for="billingFile" class="cursor-pointer inline-flex items-center px-6 py-3 border border-samsung-blue text-samsung-blue rounded-md hover:bg-samsung-blue hover:text-white transition duration-300">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            Choose Billing File
+                        </label>
+                        <div id="billingFileName" class="mt-2 text-sm text-samsung-gray hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Sell-out File Upload -->
+                <div class="border-2 border-dashed border-samsung-light-gray rounded-lg p-8 text-center hover:border-samsung-light-blue transition duration-300">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-12 h-12 text-samsung-light-blue mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <h3 class="text-lg font-semibold text-samsung-navy mb-2">Sell-out File (XLSX)</h3>
+                        <p class="text-samsung-gray mb-4">Sell-out quantity data for processing</p>
+                        <input type="file" id="selloutFile" name="selloutFile" accept=".xlsx,.xls" class="hidden" required>
+                        <label for="selloutFile" class="cursor-pointer inline-flex items-center px-6 py-3 border border-samsung-blue text-samsung-blue rounded-md hover:bg-samsung-blue hover:text-white transition duration-300">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            Choose Sell-out File
+                        </label>
+                        <div id="selloutFileName" class="mt-2 text-sm text-samsung-gray hidden"></div>
+                    </div>
+                </div>
+
+                <!-- File Requirements -->
+                <div class="bg-samsung-light-gray rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-samsung-navy mb-3">File Requirements</h4>
+                    <ul class="space-y-2 text-samsung-gray">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-samsung-blue mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Files must be in Excel format (.xlsx or .xls)
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-samsung-blue mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Maximum file size: 50MB per file
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-samsung-blue mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Both files are required to proceed
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" id="submitBtn" class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-samsung-blue hover:bg-samsung-navy transition duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <span id="submitText">Upload Files</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-samsung-navy text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <p class="text-sm opacity-75">Samsung Logistics Program © 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // File upload handling
+        const billingFile = document.getElementById('billingFile');
+        const selloutFile = document.getElementById('selloutFile');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        
+        function updateFileName(input, displayId) {
+            const display = document.getElementById(displayId);
+            if (input.files.length > 0) {
+                display.textContent = input.files[0].name;
+                display.classList.remove('hidden');
+            } else {
+                display.classList.add('hidden');
+            }
+            checkFormReady();
+        }
+        
+        function checkFormReady() {
+            if (billingFile.files.length > 0 && selloutFile.files.length > 0) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        }
+        
+        billingFile.addEventListener('change', () => updateFileName(billingFile, 'billingFileName'));
+        selloutFile.addEventListener('change', () => updateFileName(selloutFile, 'selloutFileName'));
+        
+        // Form submission
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Processing...
+            `;
+        });
+    </script>
+</body>
+</html>
+{{ end }}

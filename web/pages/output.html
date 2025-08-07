@@ -1,0 +1,301 @@
+{{ define "web/output.html" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Logistics Program - Results</title>
+    {{ template "common/head.html" }}
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-samsung-blue text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <a href="index" class="text-2xl font-bold hover:text-blue-200 transition duration-300">Samsung Logistics Program</a>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="index" class="hover:text-blue-200 transition duration-300">Overview</a>
+                    <a href="ingest" class="hover:text-blue-200 transition duration-300">New Process</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center">
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-blue text-white rounded-full text-sm font-medium">✓</div>
+                    <div class="w-16 h-1 bg-samsung-blue mx-2"></div>
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-blue text-white rounded-full text-sm font-medium">✓</div>
+                    <div class="w-16 h-1 bg-samsung-blue mx-2"></div>
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-blue text-white rounded-full text-sm font-medium">✓</div>
+                    <div class="w-16 h-1 bg-samsung-blue mx-2"></div>
+                    <div class="flex items-center justify-center w-8 h-8 bg-samsung-blue text-white rounded-full text-sm font-medium">4</div>
+                </div>
+            </div>
+            <div class="flex justify-center mt-2">
+                <span class="text-sm text-samsung-gray">Processing Complete</span>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="bg-green-50 border border-green-200 rounded-lg p-6 mb-8">
+            <div class="flex items-center">
+                <svg class="w-6 h-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                    <h3 class="text-lg font-semibold text-green-800">Processing Completed Successfully</h3>
+                    <p class="text-green-700">Your logistics data has been processed and optimized. Results are ready for download.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Summary -->
+        <div class="grid md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-samsung-light-blue rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-samsung-navy">{{ len .tasks }}</div>
+                        <div class="text-sm text-samsung-gray">Customers Processed</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-samsung-blue rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-samsung-navy">???</div>
+                        <div class="text-sm text-samsung-gray">Total Records</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-samsung-navy">???</div>
+                        <div class="text-sm text-samsung-gray">Match Rate</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-samsung-light-blue rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-samsung-navy">{{ .elapsedSecs }}s</div>
+                        <div class="text-sm text-samsung-gray">Processing Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-samsung-navy">Processing Results</h3>
+                    <div class="flex space-x-2">
+                        <button id="downloadAllBtn" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-samsung-blue hover:bg-samsung-navy transition duration-300">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Download All
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-samsung-light-gray">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-samsung-gray uppercase tracking-wider">Customer</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-samsung-gray uppercase tracking-wider">Records Processed</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-samsung-gray uppercase tracking-wider">Sold items</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-samsung-gray uppercase tracking-wider">Billed items</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-samsung-gray uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-samsung-gray uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {{ range .tasks }}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-samsung-blue rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-white text-sm font-medium">{{ index .Customer.Name 0 | printf "%c" }}</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-medium text-samsung-navy">{{ .Customer.Name }}</div>
+                                        <div class="text-sm text-samsung-gray">{{ .Customer.ID }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-samsung-gray">{{ len .ProcessedBillingItems }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-samsung-gray">{{ len .SelloutItems }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-samsung-gray">{{ len .BillingItems }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Complete</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                <button class="download-btn text-samsung-blue hover:text-samsung-navy" data-customer="{{ .Customer.ID }}">
+                                    <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    Download
+                                </button>
+                            </td>
+                        </tr>
+                        {{ end }}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Processing Notes -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h3 class="text-lg font-semibold text-samsung-navy mb-4">Processing Notes</h3>
+            <div class="space-y-3">
+                <div class="flex items-start">
+                    <svg class="w-5 h-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-samsung-gray">Color substitutions were applied where appropriate (e.g., SM-A156*BEUE patterns)</p>
+                </div>
+                <div class="flex items-start">
+                    <svg class="w-5 h-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-samsung-gray">All combinations respect Billing Qty limits</p>
+                </div>
+                <div class="flex items-start">
+                    <svg class="w-5 h-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-samsung-gray">Unused offerings from previous months were included in calculations</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="text-center space-y-4">
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button id="downloadAllMainBtn" class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-samsung-blue hover:bg-samsung-navy transition duration-300 shadow-lg hover:shadow-xl">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Download All Results
+                </button>
+                <a href="ingest" class="inline-flex items-center px-6 py-3 border border-samsung-blue text-samsung-blue rounded-md hover:bg-samsung-blue hover:text-white transition duration-300">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Process New Files
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-samsung-navy text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <p class="text-sm opacity-75">Samsung Logistics Program © 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Download functionality
+        function downloadFile(customer, filename) {
+            // Create a temporary link element
+            const link = document.createElement('a');
+            link.href = `#`; // Replace with actual download URL from backend
+            link.download = filename;
+            link.style.display = 'none';
+            
+            // Add to page, click, and remove
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download notification
+            showNotification(`Downloading ${filename}...`, 'success');
+        }
+
+        function downloadAllFiles() {
+            const customers = ['euronics', 'alza', 'datart', 'tsbohemia'];
+            customers.forEach((customer, index) => {
+                setTimeout(() => {
+                    downloadFile(customer, `${customer}_logistics_output.xlsx`);
+                }, index * 500); // Stagger downloads
+            });
+            
+            showNotification('Downloading all files...', 'success');
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            notification.textContent = message;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Event listeners for download buttons
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const customer = e.currentTarget.dataset.customer;
+                downloadFile(customer, `${customer}_logistics_output.xlsx`);
+            });
+        });
+
+        document.getElementById('downloadAllBtn').addEventListener('click', downloadAllFiles);
+        document.getElementById('downloadAllMainBtn').addEventListener('click', downloadAllFiles);
+
+        // Auto-refresh data every 30 seconds (if needed for real-time updates)
+        // setInterval(() => {
+        //     // Refresh data from backend
+        // }, 30000);
+    </script>
+</body>
+</html>
+{{ end }}
